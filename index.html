@@ -29,7 +29,7 @@ h2{font-size:clamp(32px,5vw,46px)}h3{font-size:23px}p{margin:0}
 <div class="in">
   <div class="top"><span id="logo"></span>Pentapick</div>
   <div class="hero">
-    <div class="txt"><h1>La roulette LoL de vos soirées à 5</h1>
+    <div class="txt"><h1>Le hub LoL et TFT de vos soirées à 5</h1>
       <p>Tirez vos champions ensemble, démasquez l’imposteur et suivez la méta du moment. Un code de salon, et c’est parti.</p>
       <a class="btn dl" href="Pentapick.exe" download>Télécharger pour Windows</a>
       <p class="info" style="font-size:16px">Gratuit, sans compte. Windows 10 ou 11 en 64 bits, environ 100 Mo.</p></div>
@@ -51,7 +51,7 @@ h2{font-size:clamp(32px,5vw,46px)}h3{font-size:23px}p{margin:0}
     <li style="--c:#3fd6a6"><b class="n">3</b><h3>Rejoins le salon</h3><p>En bas de l’appli, écris ton pseudo et le code donné par ton ami, puis clique sur Rejoindre.</p></li>
   </ol>
   <div class="win"><div><h3>Windows affiche un avertissement ?</h3><p>L’appli n’a pas de signature payante, donc Windows ne connaît pas son auteur. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p><p>Ne le fais que si ce lien vient bien d’un ami. Garde ton antivirus activé.</p></div>
-    <div><h3>Vérifier le fichier</h3><p>Pour les curieux, voici son empreinte SHA-256 :</p><p><code>5ee18275800320240d1434cdcd4a92caaccdff57a3c7fac6ac60de9ed89cbc10</code></p></div></div>
+    <div><h3>Vérifier le fichier</h3><p>Pour les curieux, voici son empreinte SHA-256 :</p><p><code>7548227cf4c8c28728469e993383babe36022f384e7a46409410fc3972219165</code></p></div></div>
   <a class="btn dl" href="Pentapick.exe" download>Télécharger pour Windows</a>
 </div></section>
 <style>
@@ -64,7 +64,8 @@ h2{font-size:clamp(32px,5vw,46px)}h3{font-size:23px}p{margin:0}
 <section class="faq"><div class="in"><h2>Bon à savoir</h2><dl>
   <div><dt>On est obligés d’être 5 ?</dt><dd>Non. La roulette marche seul ou à plusieurs. Le mode Imposteur demande au moins 3 joueurs.</dd></div>
   <div><dt>Ça marche sur Mac ou téléphone ?</dt><dd>Non, seulement sur un PC Windows 64 bits.</dd></div>
-  <div><dt>Faut-il réinstaller à chaque nouveauté ?</dt><dd>Non. Pentapick vérifie les mises à jour au lancement et te propose de les appliquer en un clic. Seules les versions 3.1 et plus anciennes sont à retélécharger une dernière fois.</dd></div>
+  <div><dt>Faut-il réinstaller à chaque nouveauté ?</dt><dd>Non. Pentapick vérifie les mises à jour au lancement et te propose de les appliquer en un clic. Seule exception : pour avoir les overlays, il faut retélécharger une fois si ta version est plus ancienne que la 3.5.</dd></div>
+  <div><dt>Les overlays sont-ils autorisés ?</dt><dd>Ils lisent seulement les données que LoL met à disposition des applis. Ils ne touchent pas au jeu et ne suivent jamais les sorts ennemis. Pentapick n’est pas approuvé par Riot Games.</dd></div>
   <div><dt>Le salon reste ouvert combien de temps ?</dt><dd>Tant que la personne qui l’a créé garde l’appli ouverte.</dd></div>
   <div><dt>Mes amis voient quoi de moi ?</dt><dd>Ton pseudo et tes tirages. Vos PC peuvent se connecter directement, donc vos adresses IP sont visibles entre vous. Ne joue qu’avec des gens que tu connais.</dd></div>
 </dl></div></section>
@@ -106,6 +107,8 @@ const ART = {
   theme: () => svg('-130 -80 260 160', at(-76, 20, .72, body('#ff6b5e')) + at(76, 20, .72, body('#3fd6a6')) + at(0, 8, .98, body('#ffc938')) + `<path d="M-30 -50l7 -23l14 13l9 -19l9 19l14 -13l7 23z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`),
   guide: () => svg('-110 -100 220 200', at(0, -14, 1.05, body('#fff')) + `<path d="M0 30c-22 -14 -52 -14 -74 -6v50c22 -8 52 -8 74 6c22 -14 52 -14 74 -6v-50c-22 -8 -52 -8 -74 6z" fill="#5cbcff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M0 30v50" stroke="${INK}" stroke-width="6"/><path d="M-58 40q22 -5 42 3M-58 55q22 -5 42 3M58 40q-22 -5 -42 3M58 55q-22 -5 -42 3" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`),
   stuff: () => svg('-110 -100 220 200', at(-14, 6, 1.05, body('#fff')) + `<path d="M30 -58l26 -16l26 16v30l-26 16l-26 -16z" fill="#b99bff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M56 -56v28M45 -46l11 -10l11 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 14h52v26q0 24 -26 36q-26 -12 -26 -36z" fill="#ff6b5e" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M60 26v36M46 40h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`),
+  tft: () => { const hex = (x, y, c, r = 34) => `<path transform="translate(${x} ${y})" d="M0 ${-r}L${r * .87} ${-r / 2}V${r / 2}L0 ${r}L${-r * .87} ${r / 2}V${-r / 2}Z" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`; return svg('-150 -90 300 180', hex(-90, -30, '#5cbcff') + hex(-30, -30, '#b99bff') + hex(30, -30, '#ff9fc4') + hex(90, -30, '#3fd6a6') + hex(-60, 21, '#ffc938') + hex(0, 21, '#fff') + hex(60, 21, '#ff6b5e') + at(-60, 8, .42, body('#fff')) + at(30, -42, .42, body('#ffc938')) + at(0, 14, .62, body('#ff6b5e', face({ smirk: 1 })))); },
+  overlay: () => svg('-110 -100 220 200', `<rect x="-96" y="-70" width="192" height="126" rx="14" fill="${INK}"/><rect x="-86" y="-60" width="172" height="106" rx="7" fill="#5cbcff"/><rect x="-78" y="-52" width="50" height="22" rx="6" fill="#ffc938"/><rect x="-78" y="-24" width="50" height="22" rx="6" fill="#3fd6a6"/><rect x="38" y="6" width="42" height="34" rx="6" fill="#ff6b5e"/><path d="M-30 74h60M0 56v18" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>` + at(10, -4, .6, body('#fff'))),
   carnet: () => svg('-110 -100 220 200', at(-20, 0, 1, body('#fff')) + `<rect x="26" y="-34" width="64" height="100" rx="9" fill="#ff6b5e" stroke="${INK}" stroke-width="6"/><path d="M40 -10h36M40 10h36M40 30h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M36 -44v18M58 -44v18M80 -44v18" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`),
   quiz: () => svg('-110 -100 220 200', at(-8, 10, 1.1, body('#fff')) + `<path d="M34 34l34 40" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><circle cx="13" cy="8" r="29" fill="#d9f1ff" stroke="${INK}" stroke-width="8"/><ellipse cx="13" cy="8" rx="11" ry="16" fill="${INK}"/><circle cx="18" cy="1" r="5" fill="#fff"/>`),
   happy: c => svg('-70 -68 140 140', body(c || '#ffc938')),
@@ -114,10 +117,10 @@ const ART = {
 {
 const $=i=>document.getElementById(i);
 $('logo').innerHTML=svg('-102 -102 204 204',logoArt('#fff'));
-const M=[['roulette','Roulette','Un champion au hasard pour chacun'],['imp','Imposteur','Qui sabote la partie ?'],['build','Build du chaos','Objets et sorts au hasard'],['meta','Méta','Les S-tier selon ton rang'],['theme','Équipe à thème','Que des yordles, zéro mana'],['carnet','Carnet','Tes victoires par champion'],['stuff','Runes et objets','Le build de ton champion'],['guide','Guides','Combos et sorts à monter'],['quiz','Salle de quiz','Neuf quiz contre la montre']];
+const M=[['roulette','Roulette','Un champion au hasard pour chacun'],['imp','Imposteur','Qui sabote la partie ?'],['build','Build du chaos','Objets et sorts au hasard'],['meta','Méta','Les S-tier selon ton rang'],['theme','Équipe à thème','Que des yordles, zéro mana'],['carnet','Carnet','Tes victoires par champion'],['overlay','Overlays','Tes infos par-dessus le jeu'],['tft','TFT','Les compos fortes du moment'],['stuff','Runes et objets','Le build de ton champion'],['guide','Guides','Combos et sorts à monter'],['quiz','Salle de quiz','Neuf quiz contre la montre']];
 $('list').innerHTML=M.map(([k,t,d])=>`<div>${ART[k]()}<h3>${t}</h3><p>${d}</p></div>`).join('');
-const n=M.length,s=360/n,r=205,h=s/2*Math.PI/180,x=r*Math.sin(h),y=-r*Math.cos(h),C=['#ff6b5e','#ffc938','#3fd6a6','#5cbcff','#b99bff','#ff8a6b','#bfe04a','#ff9fc4','#8f9dff'];
-$('w').innerHTML=`<circle r="246" fill="${INK}"/><circle r="234" fill="#fff"/><circle r="215" fill="${INK}"/>`+M.map(([k],i)=>`<g transform="rotate(${i*s})"><path d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" fill="${C[i]}"/><circle cy="-148" r="45" fill="#fff" opacity=".45"/>${ART[k]().replace('<svg ','<svg x="-42" y="-186" width="84" height="76" ')}</g><circle transform="rotate(${(i+.5)*s})" cy="-225" r="7" fill="${C[(i+3)%9]}" stroke="${INK}" stroke-width="3"/>`).join('');
+const n=M.length,s=360/n,r=205,h=s/2*Math.PI/180,x=r*Math.sin(h),y=-r*Math.cos(h),C=['#ff6b5e','#ffc938','#3fd6a6','#5cbcff','#b99bff','#ff8a6b','#bfe04a','#ff9fc4','#8f9dff','#5cbcff','#ffd9a8'];
+$('w').innerHTML=`<circle r="246" fill="${INK}"/><circle r="234" fill="#fff"/><circle r="215" fill="${INK}"/>`+M.map(([k],i)=>`<g transform="rotate(${i*s})"><path d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" fill="${C[i]}"/><circle cy="-148" r="45" fill="#fff" opacity=".45"/>${ART[k]().replace('<svg ','<svg x="-42" y="-186" width="84" height="76" ')}</g><circle transform="rotate(${(i+.5)*s})" cy="-225" r="7" fill="${C[(i+3)%11]}" stroke="${INK}" stroke-width="3"/>`).join('');
 let a=0,busy=0;
 $('go').onclick=()=>{if(busy)return;busy=1;const i=Math.floor(Math.random()*n);a+=1440+(((-i*s-a)%360)+360)%360+(Math.random()-.5)*s*.6;$('w').style.transform=`rotate(${a}deg)`;$('res').textContent='Ça tourne !';setTimeout(()=>{busy=0;$('res').textContent=`Ce soir : ${M[i][1]} !`},matchMedia('(prefers-reduced-motion:reduce)').matches?50:4050)};
 document.querySelectorAll('.dl').forEach(b=>{if(DOWNLOAD_URL){b.href=DOWNLOAD_URL;b.setAttribute('download','')}else{b.removeAttribute('href');b.setAttribute('aria-disabled','true');b.textContent='Téléchargement bientôt disponible'}});
